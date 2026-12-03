@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Widget Ga.IA</title>
+  <title>Ga.IA · Guiadora Virtual</title>
   <style>
     /* ---------- Cores da Ga.IA ---------- */
     :root {
@@ -594,6 +594,40 @@
 
       .etapa-sheet { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
     }
+
+    /* ================= VERSÃO TELA CHEIA =================
+       O chat já abre sozinho e ocupa a página inteira.
+       O conteúdo fica centralizado (até 760px) em telas grandes. */
+    html, body { margin: 0; height: 100%; background: var(--gaia-fundo); }
+    .gaia-widget-button { display: none !important; }
+    .chat-container,
+    .chat-container.open {
+      display: flex;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .chat-header,
+    .chat-messages,
+    .etapas-area,
+    .chat-input-area,
+    .char-counter,
+    .mic-aviso {
+      padding-left: max(14px, calc((100% - 760px) / 2));
+      padding-right: max(14px, calc((100% - 760px) / 2));
+    }
+    .chat-header { padding-top: max(16px, env(safe-area-inset-top)); }
+    .chat-input-area { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+    .header-btn.fechar { display: none; } /* sem botão de fechar: a página é o chat */
+    .hist-drawer { max-width: 360px; }
+    .etapa-sheet {
+      max-width: 600px;
+      margin: 0 auto;
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+    }
   </style>
 </head>
 <body>
@@ -614,7 +648,7 @@
       <button class="header-btn history" onclick="abrirHistorico()" aria-label="Suas conversas" title="Suas conversas">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
       </button>
-      <button class="header-btn" onclick="toggleChat()" aria-label="Fechar">
+      <button class="header-btn fechar" onclick="toggleChat()" aria-label="Fechar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
@@ -1659,6 +1693,9 @@
     // Se a conversa atual já tem mensagens guardadas, mostra de novo
     if (conversas.some(c => c.id === sessionId)) abrirConversa(sessionId);
     else renderBoasVindas();
+
+    // Versão tela cheia: abre o chat sozinho, sem precisar clicar no ícone.
+    toggleChat();
   </script>
 </body>
 </html>
