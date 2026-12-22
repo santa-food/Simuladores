@@ -208,8 +208,8 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);display
 (function(){
 const $=s=>document.querySelector(s);
 const app=$('#app');
-const ICON={'Refeições':'comer','Pães':'cozinhar','Bolos':'cozinhar','Muffins e lanches':'cozinhar','Molhos e acompanhamentos':'cozinhar'};
-const CAT_ORDER=['Refeições','Pães','Bolos','Muffins e lanches','Molhos e acompanhamentos'];
+const ICON={'Refeições':'comer','Pães':'cozinhar','Bolos':'cozinhar','Muffins e lanches':'cozinhar','Molhos e acompanhamentos':'cozinhar','Sopas e caldos':'comer','Doces e sobremesas':'cozinhar','Geleias e compotas':'cozinhar','Bebidas':'comer'};
+const CAT_ORDER=['Refeições','Sopas e caldos','Pães','Bolos','Muffins e lanches','Doces e sobremesas','Geleias e compotas','Bebidas','Molhos e acompanhamentos'];
 const DIETS=['Vegano','Vegetariano','Sem glúten','Sem lactose','Contém carne'];
 const PLATE=['#A6C71B','#7CBF6B','#D9C27A','#9DC9B0','#C9A27C'];
 let DB=null;
@@ -225,7 +225,7 @@ function fq(q,u){
   if(q==null) return u||'';
   if(u==='g'||u==='kg'){let g=u==='kg'?q*1000:q; if(g>=1000) return nf(g/1000,2)+' kg'; return nf(g,g<10?1:0)+' g';}
   if(u==='mL'){if(q>=1000) return nf(q/1000,2)+' L'; return nf(q,q<10?1:0)+' mL';}
-  if(u==='un'){const r=Math.round(q*2)/2; const w=Math.floor(r); const h=r-w?'½':''; return (w?w:'')+(h?h:'')+(w||h?'':'0')+(r<=1&&!h?' unidade':' unid.');}
+  if(u==='un'){const r=Math.max(0.25,Math.round(q*4)/4); const w=Math.floor(r); const h={0.25:'¼',0.5:'½',0.75:'¾'}[r-w]||''; return (w?w:'')+h+(r<=1?' unidade':' unid.');}
   return nf(q,2)+(u?' '+u:'');
 }
 function grams(name){const m=String(name).match(/(\d+)\s*g\b/i); return m?+m[1]:null;}
