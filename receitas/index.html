@@ -166,10 +166,6 @@ ul.ings input:checked ~ span{color:var(--muted);text-decoration:line-through}
 .notes{margin-top:18px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink-2)}
 .notes b{color:var(--ink)}
 .notes ul{margin:6px 0 0;padding-left:18px}
-details.rev{margin-top:14px;font-size:14px;color:var(--ink-2)}
-details.rev summary{cursor:pointer;color:var(--muted);font-weight:600}
-details.rev ul{margin:8px 0 0;padding-left:18px}
-details.rev p{margin:8px 0 0}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
 .loading{padding:60px 0;text-align:center;color:var(--muted)}
 
@@ -352,10 +348,6 @@ function renderRecipe(r){
          <div class="leg">${plate.map((p,i)=>`<span style="--c:${PLATE[i%PLATE.length]}">${esc(p.n)}</span>`).join('')}</div></div>`:''}
        <h2>Modo de preparo</h2><div class="steps">${steps}</div>
        ${r.notas.length?`<div class="notes"><b>Notas da ficha</b><ul>${r.notas.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`:''}
-       <details class="rev"><summary>Sobre esta ficha</summary>
-         <p>Arquivo de origem: ${esc(r.fonte)}</p>
-         ${r.ajustes.length?`<p>Ajustes feitos na revisão:</p><ul>${r.ajustes.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:'<p>Nenhum ajuste além de grafia e padronização de unidades.</p>'}
-       </details>
      </div>
    </section>`;
   $('#voltar').onclick=()=>{location.hash='';};
